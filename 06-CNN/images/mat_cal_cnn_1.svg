@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800">
+<defs><style>
+.t{font:700 36px Arial;fill:#0f172a}.s{font:700 25px Arial;fill:#1e3a8a}.h{font:700 18px Arial;fill:#0f172a}.b{font:16px Arial;fill:#334155}.m{font:16px Courier New;fill:#0f172a}.f{font:700 18px Courier New;fill:#7c2d12}
+.box{fill:white;stroke:#64748b;stroke-width:2;rx:14}.blue{fill:#eff6ff;stroke:#3b82f6;stroke-width:2;rx:14}.green{fill:#f0fdf4;stroke:#16a34a;stroke-width:2;rx:14}.grid{stroke:#64748b;stroke-width:1.5}
+</style><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1600" height="1800" fill="#f8fafc"/>
+<text x="800" y="55" text-anchor="middle" class="t">CNN — 4 MAJOR INTERVIEW CALCULATIONS</text>
+<text x="800" y="85" text-anchor="middle" class="b">Receptive Field • Output Size • Parameters • Max Pooling</text>
+
+<!-- RF -->
+<rect x="40" y="120" width="1520" height="400" class="box"/>
+<text x="70" y="160" class="s">1. Receptive Field</text>
+<text x="70" y="190" class="b">How much of the original image can one activation see?</text>
+<rect x="70" y="220" width="330" height="150" class="blue"/>
+<text x="235" y="250" text-anchor="middle" class="h">Start</text><text x="100" y="290" class="m">r₀ = 1,  j₀ = 1</text>
+<text x="100" y="325" class="b">r = receptive field</text><text x="100" y="350" class="b">j = jump / effective stride</text>
+<path d="M415 295H475" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="490" y="220" width="300" height="150" class="blue"/>
+<text x="640" y="250" text-anchor="middle" class="h">3×3 Conv, S=1</text>
+<text x="520" y="290" class="f">r₁=1+2×1=3</text><text x="520" y="325" class="f">j₁=1×1=1</text><text x="520" y="355" class="b">RF = 3×3</text>
+<path d="M805 295H865" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="880" y="220" width="300" height="150" class="blue"/>
+<text x="1030" y="250" text-anchor="middle" class="h">2×2 Pool, S=2</text>
+<text x="910" y="290" class="f">r₂=3+1×1=4</text><text x="910" y="325" class="f">j₂=1×2=2</text><text x="910" y="355" class="b">RF = 4×4</text>
+<path d="M1195 295H1255" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1270" y="220" width="255" height="150" class="green"/>
+<text x="1397" y="250" text-anchor="middle" class="h">3×3 Conv, S=1</text>
+<text x="1295" y="290" class="f">r₃=4+2×2=8</text><text x="1295" y="330" class="h">Final RF = 8×8</text>
+<rect x="70" y="400" width="1455" height="85" class="green"/>
+<text x="95" y="430" class="f">rₗ = rₗ₋₁ + (kₗ−1)jₗ₋₁</text><text x="520" y="430" class="f">jₗ = jₗ₋₁×sₗ</text>
+<text x="95" y="460" class="b">Shortcut: consecutive 3×3, stride 1 → 3×3 → 5×5 → 7×7 → 9×9.</text>
+
+<!-- Output -->
+<rect x="40" y="550" width="1520" height="330" class="box"/>
+<text x="70" y="590" class="s">2. Convolution Output Size</text>
+<rect x="70" y="620" width="650" height="210" class="blue"/>
+<text x="100" y="655" class="h">Formula</text><text x="100" y="700" class="f">Output = floor((N+2P−K)/S)+1</text>
+<text x="100" y="745" class="b">N = input size, K = kernel, P = padding, S = stride</text>
+<text x="100" y="785" class="b">Apply formula separately to height and width.</text>
+<rect x="760" y="620" width="765" height="210" class="green"/>
+<text x="790" y="655" class="h">Example</text>
+<text x="790" y="690" class="m">Input = 32×32×3</text><text x="790" y="720" class="m">K=3, P=1, S=1, filters=64</text>
+<text x="790" y="760" class="f">floor((32+2−3)/1)+1 = 32</text>
+<text x="790" y="800" class="f">Output = 32×32×64</text>
+
+<!-- Parameters -->
+<rect x="40" y="910" width="1520" height="350" class="box"/>
+<text x="70" y="950" class="s">3. Convolution Parameter Count</text>
+<rect x="70" y="980" width="650" height="230" class="blue"/>
+<text x="100" y="1015" class="h">Example</text>
+<text x="100" y="1050" class="m">C_in=3, K=3×3, filters=32</text>
+<text x="100" y="1090" class="f">Weights=3×3×3×32=864</text>
+<text x="100" y="1125" class="f">Biases=32</text>
+<text x="100" y="1165" class="f">Total=864+32=896</text>
+<rect x="760" y="980" width="765" height="230" class="green"/>
+<text x="790" y="1015" class="h">General Formula</text>
+<text x="790" y="1060" class="f">K_h×K_w×C_in×C_out + C_out</text>
+<text x="790" y="1100" class="b">The +C_out term is for bias.</text>
+<text x="790" y="1140" class="b">If bias=False → omit the bias term.</text>
+<text x="790" y="1180" class="b">Spatial output size does NOT change parameter count.</text>
+
+<!-- Pool -->
+<rect x="40" y="1290" width="1520" height="430" class="box"/>
+<text x="70" y="1330" class="s">4. Max Pooling</text>
+<text x="70" y="1360" class="b">2×2 max pool, stride 2: take the maximum from each window.</text>
+<text x="90" y="1400" class="h">Input 4×4</text>
+<g transform="translate(90,1420)"><rect width="280" height="280" class="box"/><g class="grid">
+<path d="M70 0V280M140 0V280M210 0V280M0 70H280M0 140H280M0 210H280"/>
+</g><g class="b">
+<text x="30" y="42">1</text><text x="100" y="42">3</text><text x="170" y="42">2</text><text x="240" y="42">4</text>
+<text x="30" y="112">5</text><text x="100" y="112">6</text><text x="170" y="112">7</text><text x="240" y="112">8</text>
+<text x="30" y="182">9</text><text x="100" y="182">2</text><text x="170" y="182">4</text><text x="240" y="182">1</text>
+<text x="30" y="252">3</text><text x="100" y="252">5</text><text x="170" y="252">6</text><text x="240" y="252">7</text></g></g>
+<path d="M400 1560H470" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="490" y="1420" width="360" height="280" class="blue"/>
+<text x="670" y="1455" text-anchor="middle" class="h">Step-by-step windows</text>
+<text x="520" y="1500" class="m">[1 3] → max 6</text><text x="520" y="1530" class="m">[5 6]</text>
+<text x="520" y="1580" class="m">[2 4] → max 8</text><text x="520" y="1610" class="m">[7 8]</text>
+<text x="520" y="1655" class="b">Move 2 cells and repeat for all windows.</text>
+<path d="M880 1560H950" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="970" y="1420" width="250" height="280" class="green"/>
+<text x="1095" y="1455" text-anchor="middle" class="h">Output 2×2</text>
+<g class="grid"><path d="M1095 1480V1620M970 1550H1220"/></g>
+<text x="1020" y="1535" class="b">6</text><text x="1140" y="1535" class="b">8</text><text x="1020" y="1605" class="b">5</text><text x="1140" y="1605" class="b">7</text>
+<rect x="1250" y="1420" width="275" height="280" class="blue"/>
+<text x="1275" y="1460" class="h">Size formula</text>
+<text x="1275" y="1505" class="f">floor((4−2)/2)+1</text><text x="1275" y="1540" class="f">= 2</text>
+<text x="1275" y="1585" class="b">So 4×4×C</text><text x="1275" y="1615" class="f">→ 2×2×C</text>
+<text x="1275" y="1650" class="b">No learned weights.</text>
+
+<text x="800" y="1765" text-anchor="middle" class="h">Interview habit: after every layer, write H×W×C. Then calculate RF, parameters, and spatial output separately.</text>
+</svg>

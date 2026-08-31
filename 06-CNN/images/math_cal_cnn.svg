@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1400">
+  <defs>
+    <linearGradient id="mainBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#151530"/>
+    </linearGradient>
+    <linearGradient id="convGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e94560"/>
+      <stop offset="100%" style="stop-color:#c23152"/>
+    </linearGradient>
+    <linearGradient id="poolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9b59b6"/>
+      <stop offset="100%" style="stop-color:#8e44ad"/>
+    </linearGradient>
+    <linearGradient id="rfGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4ecca3"/>
+      <stop offset="100%" style="stop-color:#3ba88a"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.4"/>
+    </filter>
+    <marker id="arrowWhite" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ffffff"/>
+    </marker>
+  </defs>
+  
+  <rect width="1100" height="1400" fill="url(#mainBg)" rx="12"/>
+  
+  <!-- Title Section -->
+  <rect x="50" y="20" width="1000" height="80" fill="#1a1a3e" rx="10" filter="url(#shadow)"/>
+  <text x="550" y="55" text-anchor="middle" fill="#ffd700" font-size="26" font-weight="bold">Four Pillars of CNN Calculation</text>
+  <text x="550" y="82" text-anchor="middle" fill="#aaa" font-size="14">Receptive Field · Output Size · Parameters · Max Pooling — ALL CORRECTED</text>
+  
+  <!-- Legend -->
+  <g transform="translate(50, 115)">
+    <rect width="1000" height="45" fill="#12122a" rx="6" stroke="#333" stroke-width="1"/>
+    <rect x="30" y="12" width="20" height="20" fill="url(#rfGrad)" rx="3"/>
+    <text x="60" y="27" fill="#4ecca3" font-size="12" font-weight="bold">Receptive Field</text>
+    <rect x="200" y="12" width="20" height="20" fill="url(#convGrad)" rx="3"/>
+    <text x="230" y="27" fill="#e94560" font-size="12" font-weight="bold">Output Size</text>
+    <rect x="370" y="12" width="20" height="20" fill="#ffd700" rx="3"/>
+    <text x="400" y="27" fill="#ffd700" font-size="12" font-weight="bold">Parameters</text>
+    <rect x="540" y="12" width="20" height="20" fill="url(#poolGrad)" rx="3"/>
+    <text x="570" y="27" fill="#9b59b6" font-size="12" font-weight="bold">Max Pooling</text>
+    <text x="780" y="27" fill="#666" font-size="12">32×32×3 → Conv1 → Pool1 → Conv2 → Pool2 → Conv3</text>
+  </g>
+
+  <!-- ==================== LAYER 1: CONV ==================== -->
+  <g transform="translate(50, 175)">
+    <rect width="1000" height="40" fill="url(#convGrad)" rx="8 8 0 0"/>
+    <text x="20" y="27" fill="#fff" font-size="16" font-weight="bold">LAYER 1: Conv2D</text>
+    <text x="200" y="27" fill="#fff" font-size="13">kernel=3×3, stride=1, padding=1, filters=32</text>
+    <text x="700" y="27" fill="#ffe0e0" font-size="13">Input: 32×32×3</text>
+    
+    <rect y="40" width="1000" height="200" fill="#12122a" rx="0 0 8 8" stroke="#333" stroke-width="1"/>
+    
+    <!-- OUTPUT SIZE Box - CORRECTED -->
+    <rect x="15" y="50" width="235" height="180" fill="#1a0a0a" rx="6" stroke="#e94560" stroke-width="2"/>
+    <rect x="15" y="50" width="235" height="30" fill="#e94560" rx="6 6 0 0"/>
+    <text x="132" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">📐 OUTPUT SIZE</text>
+    <text x="30" y="100" fill="#aaa" font-size="11">Formula:</text>
+    <text x="30" y="118" fill="#e94560" font-size="12" font-weight="bold">O = ⌊(n - k + 2p) / s⌋ + 1</text>
+    <text x="30" y="142" fill="#fff" font-size="11">O = ⌊(32 - 3 + 2×1) / 1⌋ + 1</text>
+    <text x="30" y="160" fill="#fff" font-size="11">O = ⌊31 / 1⌋ + 1</text>
+    <text x="30" y="185" fill="#fff" font-size="11">O = 31 + 1 = </text>
+    <text x="135" y="185" fill="#e94560" font-size="14" font-weight="bold">32×32×32</text>
+    <text x="30" y="220" fill="#4ecca3" font-size="10">✓ 32-3+2=31 (not 32!)</text>
+    
+    <!-- PARAMETERS Box -->
+    <rect x="265" y="50" width="235" height="180" fill="#1a1a0a" rx="6" stroke="#ffd700" stroke-width="2"/>
+    <rect x="265" y="50" width="235" height="30" fill="#daa520" rx="6 6 0 0"/>
+    <text x="382" y="70" text-anchor="middle" fill="#000" font-size="13" font-weight="bold">⚖️ PARAMETERS</text>
+    <text x="280" y="100" fill="#aaa" font-size="11">Formula:</text>
+    <text x="280" y="118" fill="#ffd700" font-size="12" font-weight="bold">P = (k×k×C_in + 1) × C_out</text>
+    <text x="280" y="142" fill="#fff" font-size="11">P = (3×3×3 + 1) × 32</text>
+    <text x="280" y="160" fill="#fff" font-size="11">P = (27 + 1) × 32</text>
+    <text x="280" y="185" fill="#fff" font-size="11">P = 28 × 32 = </text>
+    <text x="400" y="185" fill="#ffd700" font-size="14" font-weight="bold">896</text>
+    <text x="280" y="220" fill="#aaa" font-size="10">weights: 864, bias: 32</text>
+    
+    <!-- RECEPTIVE FIELD Box -->
+    <rect x="515" y="50" width="235" height="180" fill="#0a1a1a" rx="6" stroke="#4ecca3" stroke-width="2"/>
+    <rect x="515" y="50" width="235" height="30" fill="url(#rfGrad)" rx="6 6 0 0"/>
+    <text x="632" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🎯 RECEPTIVE FIELD</text>
+    <text x="530" y="100" fill="#aaa" font-size="11">Formulas:</text>
+    <text x="530" y="118" fill="#4ecca3" font-size="11" font-weight="bold">j = j_prev × s</text>
+    <text x="530" y="136" fill="#4ecca3" font-size="11" font-weight="bold">RF = RF_prev + (k-1)×j_prev</text>
+    <text x="530" y="158" fill="#fff" font-size="11">j = 1 × 1 = 1</text>
+    <text x="530" y="176" fill="#fff" font-size="11">RF = 1 + (3-1)×1</text>
+    <text x="530" y="198" fill="#fff" font-size="11">RF = 1 + 2 = </text>
+    <text x="625" y="198" fill="#4ecca3" font-size="14" font-weight="bold">3×3</text>
+    <text x="530" y="220" fill="#aaa" font-size="10">jump=1, n_start=0</text>
+    
+    <!-- MAX POOL Box (N/A) -->
+    <rect x="765" y="50" width="220" height="180" fill="#0a0a15" rx="6" stroke="#555" stroke-width="2"/>
+    <rect x="765" y="50" width="220" height="30" fill="#555" rx="6 6 0 0"/>
+    <text x="875" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🟣 MAX POOL</text>
+    <text x="875" y="130" text-anchor="middle" fill="#666" font-size="14">NOT APPLICABLE</text>
+    <text x="875" y="155" text-anchor="middle" fill="#666" font-size="12">(This is Conv layer)</text>
+    <text x="875" y="180" text-anchor="middle" fill="#555" font-size="20">—</text>
+  </g>
+
+  <line x1="550" y1="415" x2="550" y2="440" stroke="#fff" stroke-width="2" marker-end="url(#arrowWhite)"/>
+  <text x="580" y="432" fill="#aaa" font-size="11">32×32×32</text>
+
+  <!-- ==================== LAYER 2: POOL ==================== -->
+  <g transform="translate(50, 445)">
+    <rect width="1000" height="40" fill="url(#poolGrad)" rx="8 8 0 0"/>
+    <text x="20" y="27" fill="#fff" font-size="16" font-weight="bold">LAYER 2: MaxPool2D</text>
+    <text x="220" y="27" fill="#fff" font-size="13">kernel=2×2, stride=2, padding=0</text>
+    <text x="700" y="27" fill="#ffe0e0" font-size="13">Input: 32×32×32</text>
+    
+    <rect y="40" width="1000" height="200" fill="#12122a" rx="0 0 8 8" stroke="#333" stroke-width="1"/>
+    
+    <!-- OUTPUT SIZE - was correct, no change needed -->
+    <rect x="15" y="50" width="235" height="180" fill="#1a0a0a" rx="6" stroke="#e94560" stroke-width="2"/>
+    <rect x="15" y="50" width="235" height="30" fill="#e94560" rx="6 6 0 0"/>
+    <text x="132" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">📐 OUTPUT SIZE</text>
+    <text x="30" y="100" fill="#aaa" font-size="11">Formula:</text>
+    <text x="30" y="118" fill="#e94560" font-size="12" font-weight="bold">O = ⌊(n - k + 2p) / s⌋ + 1</text>
+    <text x="30" y="142" fill="#fff" font-size="11">O = ⌊(32 - 2 + 0) / 2⌋ + 1</text>
+    <text x="30" y="160" fill="#fff" font-size="11">O = ⌊30 / 2⌋ + 1</text>
+    <text x="30" y="185" fill="#fff" font-size="11">O = 15 + 1 = </text>
+    <text x="130" y="185" fill="#e94560" font-size="14" font-weight="bold">16×16×32</text>
+    <text x="30" y="220" fill="#4ecca3" font-size="10">✓ 32-2+0=30, 30/2=15 ✓</text>
+    
+    <!-- PARAMETERS -->
+    <rect x="265" y="50" width="235" height="180" fill="#1a1a0a" rx="6" stroke="#ffd700" stroke-width="2"/>
+    <rect x="265" y="50" width="235" height="30" fill="#daa520" rx="6 6 0 0"/>
+    <text x="382" y="70" text-anchor="middle" fill="#000" font-size="13" font-weight="bold">⚖️ PARAMETERS</text>
+    <text x="382" y="140" text-anchor="middle" fill="#4ecca3" font-size="16" font-weight="bold">ZERO</text>
+    <text x="382" y="165" text-anchor="middle" fill="#fff" font-size="12">Pooling has no</text>
+    <text x="382" y="182" text-anchor="middle" fill="#fff" font-size="12">learnable parameters!</text>
+    <text x="382" y="220" text-anchor="middle" fill="#aaa" font-size="10">Only hyperparameters (k, s, p)</text>
+    
+    <!-- RECEPTIVE FIELD -->
+    <rect x="515" y="50" width="235" height="180" fill="#0a1a1a" rx="6" stroke="#4ecca3" stroke-width="2"/>
+    <rect x="515" y="50" width="235" height="30" fill="url(#rfGrad)" rx="6 6 0 0"/>
+    <text x="632" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🎯 RECEPTIVE FIELD</text>
+    <text x="530" y="100" fill="#aaa" font-size="11">Formulas:</text>
+    <text x="530" y="118" fill="#4ecca3" font-size="11" font-weight="bold">j = j_prev × s</text>
+    <text x="530" y="136" fill="#4ecca3" font-size="11" font-weight="bold">RF = RF_prev + (k-1)×j_prev</text>
+    <text x="530" y="158" fill="#fff" font-size="11">j = 1 × 2 = 2</text>
+    <text x="530" y="176" fill="#fff" font-size="11">RF = 3 + (2-1)×1</text>
+    <text x="530" y="198" fill="#fff" font-size="11">RF = 3 + 1 = </text>
+    <text x="625" y="198" fill="#4ecca3" font-size="14" font-weight="bold">4×4</text>
+    <text x="530" y="220" fill="#aaa" font-size="10">jump=2, effective RF grows</text>
+    
+    <!-- MAX POOL VISUALIZATION -->
+    <rect x="765" y="50" width="220" height="180" fill="#1a0a2a" rx="6" stroke="#9b59b6" stroke-width="2"/>
+    <rect x="765" y="50" width="220" height="30" fill="url(#poolGrad)" rx="6 6 0 0"/>
+    <text x="875" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🟣 POOL OPERATION</text>
+    
+    <g transform="translate(780, 88)">
+      <rect x="0" y="0" width="35" height="35" fill="#e94560" opacity="0.7" rx="2"/>
+      <text x="17" y="22" text-anchor="middle" fill="#fff" font-size="10">3</text>
+      <rect x="37" y="0" width="35" height="35" fill="#e94560" opacity="0.9" rx="2"/>
+      <text x="54" y="22" text-anchor="middle" fill="#fff" font-size="10">7</text>
+      <rect x="0" y="37" width="35" height="35" fill="#e94560" opacity="0.8" rx="2"/>
+      <text x="17" y="59" text-anchor="middle" fill="#fff" font-size="10">1</text>
+      <rect x="37" y="37" width="35" height="35" fill="#e94560" opacity="0.6" rx="2"/>
+      <text x="54" y="59" text-anchor="middle" fill="#fff" font-size="10">5</text>
+    </g>
+    
+    <text x="870" y="125" text-anchor="middle" fill="#9b59b6" font-size="16">→</text>
+    
+    <g transform="translate(900, 88)">
+      <rect x="0" y="0" width="35" height="35" fill="#9b59b6" rx="2"/>
+      <text x="17" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">7</text>
+      <rect x="0" y="37" width="35" height="35" fill="#9b59b6" opacity="0.8" rx="2"/>
+      <text x="17" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">5</text>
+    </g>
+    
+    <text x="875" y="175" text-anchor="middle" fill="#fff" font-size="10">max(3,7,1,5) = 7</text>
+    <text x="875" y="195" text-anchor="middle" fill="#aaa" font-size="10">Per channel, per window</text>
+    <text x="875" y="220" text-anchor="middle" fill="#9b59b6" font-size="10">Channels unchanged: 32</text>
+  </g>
+
+  <line x1="550" y1="685" x2="550" y2="710" stroke="#fff" stroke-width="2" marker-end="url(#arrowWhite)"/>
+  <text x="580" y="702" fill="#aaa" font-size="11">16×16×32</text>
+
+  <!-- ==================== LAYER 3: CONV - CORRECTED ==================== -->
+  <g transform="translate(50, 715)">
+    <rect width="1000" height="40" fill="url(#convGrad)" rx="8 8 0 0"/>
+    <text x="20" y="27" fill="#fff" font-size="16" font-weight="bold">LAYER 3: Conv2D</text>
+    <text x="200" y="27" fill="#fff" font-size="13">kernel=3×3, stride=1, padding=1, filters=64</text>
+    <text x="700" y="27" fill="#ffe0e0" font-size="13">Input: 16×16×32</text>
+    
+    <rect y="40" width="1000" height="200" fill="#12122a" rx="0 0 8 8" stroke="#333" stroke-width="1"/>
+    
+    <!-- OUTPUT SIZE Box - CORRECTED -->
+    <rect x="15" y="50" width="235" height="180" fill="#1a0a0a" rx="6" stroke="#e94560" stroke-width="2"/>
+    <rect x="15" y="50" width="235" height="30" fill="#e94560" rx="6 6 0 0"/>
+    <text x="132" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">📐 OUTPUT SIZE</text>
+    <text x="30" y="100" fill="#aaa" font-size="11">Formula:</text>
+    <text x="30" y="118" fill="#e94560" font-size="12" font-weight="bold">O = ⌊(n - k + 2p) / s⌋ + 1</text>
+    <text x="30" y="142" fill="#fff" font-size="11">O = ⌊(16 - 3 + 2×1) / 1⌋ + 1</text>
+    <text x="30" y="160" fill="#fff" font-size="11">O = ⌊15 / 1⌋ + 1</text>
+    <text x="30" y="185" fill="#fff" font-size="11">O = 15 + 1 = </text>
+    <text x="130" y="185" fill="#e94560" font-size="14" font-weight="bold">16×16×64</text>
+    <text x="30" y="220" fill="#4ecca3" font-size="10">✓ 16-3+2=15 (not 16!)</text>
+    
+    <!-- PARAMETERS Box -->
+    <rect x="265" y="50" width="235" height="180" fill="#1a1a0a" rx="6" stroke="#ffd700" stroke-width="2"/>
+    <rect x="265" y="50" width="235" height="30" fill="#daa520" rx="6 6 0 0"/>
+    <text x="382" y="70" text-anchor="middle" fill="#000" font-size="13" font-weight="bold">⚖️ PARAMETERS</text>
+    <text x="280" y="100" fill="#aaa" font-size="11">Formula:</text>
+    <text x="280" y="118" fill="#ffd700" font-size="12" font-weight="bold">P = (k×k×C_in + 1) × C_out</text>
+    <text x="280" y="142" fill="#fff" font-size="11">P = (3×3×32 + 1) × 64</text>
+    <text x="280" y="160" fill="#fff" font-size="11">P = (288 + 1) × 64</text>
+    <text x="280" y="185" fill="#fff" font-size="11">P = 289 × 64 = </text>
+    <text x="410" y="185" fill="#ffd700" font-size="14" font-weight="bold">18,496</text>
+    <text x="280" y="220" fill="#ff9f43" font-size="10">⚠ 20x more than first conv!</text>
+    
+    <!-- RECEPTIVE FIELD Box -->
+    <rect x="515" y="50" width="235" height="180" fill="#0a1a1a" rx="6" stroke="#4ecca3" stroke-width="2"/>
+    <rect x="515" y="50" width="235" height="30" fill="url(#rfGrad)" rx="6 6 0 0"/>
+    <text x="632" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🎯 RECEPTIVE FIELD</text>
+    <text x="530" y="100" fill="#aaa" font-size="11">Formulas:</text>
+    <text x="530" y="118" fill="#4ecca3" font-size="11" font-weight="bold">j = j_prev × s</text>
+    <text x="530" y="136" fill="#4ecca3" font-size="11" font-weight="bold">RF = RF_prev + (k-1)×j_prev</text>
+    <text x="530" y="158" fill="#fff" font-size="11">j = 2 × 1 = 2</text>
+    <text x="530" y="176" fill="#fff" font-size="11">RF = 4 + (3-1)×2</text>
+    <text x="530" y="198" fill="#fff" font-size="11">RF = 4 + 4 = </text>
+    <text x="625" y="198" fill="#4ecca3" font-size="14" font-weight="bold">8×8</text>
+    <text x="530" y="220" fill="#aaa" font-size="10">jump=2, n_start=0.5</text>
+    
+    <!-- MAX POOL N/A -->
+    <rect x="765" y="50" width="220" height="180" fill="#0a0a15" rx="6" stroke="#555" stroke-width="2"/>
+    <rect x="765" y="50" width="220" height="30" fill="#555" rx="6 6 0 0"/>
+    <text x="875" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🟣 MAX POOL</text>
+    <text x="875" y="130" text-anchor="middle" fill="#666" font-size="14">NOT APPLICABLE</text>
+    <text x="875" y="155" text-anchor="middle" fill="#666" font-size="12">(This is Conv layer)</text>
+    <text x="875" y="180" text-anchor="middle" fill="#555" font-size="20">—</text>
+  </g>
+
+  <line x1="550" y1="955" x2="550" y2="980" stroke="#fff" stroke-width="2" marker-end="url(#arrowWhite)"/>
+  <text x="580" y="972" fill="#aaa" font-size="11">16×16×64</text>
+
+  <!-- ==================== LAYER 4: POOL ==================== -->
+  <g transform="translate(50, 985)">
+    <rect width="1000" height="40" fill="url(#poolGrad)" rx="8 8 0 0"/>
+    <text x="20" y="27" fill="#fff" font-size="16" font-weight="bold">LAYER 4: MaxPool2D</text>
+    <text x="220" y="27" fill="#fff" font-size="13">kernel=2×2, stride=2, padding=0</text>
+    <text x="700" y="27" fill="#ffe0e0" font-size="13">Input: 16×16×64</text>
+    
+    <rect y="40" width="1000" height="200" fill="#12122a" rx="0 0 8 8" stroke="#333" stroke-width="1"/>
+    
+    <!-- OUTPUT SIZE - was correct -->
+    <rect x="15" y="50" width="235" height="180" fill="#1a0a0a" rx="6" stroke="#e94560" stroke-width="2"/>
+    <rect x="15" y="50" width="235" height="30" fill="#e94560" rx="6 6 0 0"/>
+    <text x="132" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">📐 OUTPUT SIZE</text>
+    <text x="30" y="100" fill="#aaa" font-size="11">Formula:</text>
+    <text x="30" y="118" fill="#e94560" font-size="12" font-weight="bold">O = ⌊(n - k + 2p) / s⌋ + 1</text>
+    <text x="30" y="142" fill="#fff" font-size="11">O = ⌊(16 - 2 + 0) / 2⌋ + 1</text>
+    <text x="30" y="160" fill="#fff" font-size="11">O = ⌊14 / 2⌋ + 1</text>
+    <text x="30" y="185" fill="#fff" font-size="11">O = 7 + 1 = </text>
+    <text x="120" y="185" fill="#e94560" font-size="14" font-weight="bold">8×8×64</text>
+    <text x="30" y="220" fill="#4ecca3" font-size="10">✓ 16-2+0=14, 14/2=7 ✓</text>
+    
+    <!-- PARAMETERS -->
+    <rect x="265" y="50" width="235" height="180" fill="#1a1a0a" rx="6" stroke="#ffd700" stroke-width="2"/>
+    <rect x="265" y="50" width="235" height="30" fill="#daa520" rx="6 6 0 0"/>
+    <text x="382" y="70" text-anchor="middle" fill="#000" font-size="13" font-weight="bold">⚖️ PARAMETERS</text>
+    <text x="382" y="140" text-anchor="middle" fill="#4ecca3" font-size="16" font-weight="bold">ZERO</text>
+    <text x="382" y="165" text-anchor="middle" fill="#fff" font-size="12">Still no learnable</text>
+    <text x="382" y="182" text-anchor="middle" fill="#fff" font-size="12">parameters!</text>
+    <text x="382" y="220" text-anchor="middle" fill="#aaa" font-size="10">Cumulative: 896 + 18496 = 19,392</text>
+    
+    <!-- RECEPTIVE FIELD -->
+    <rect x="515" y="50" width="235" height="180" fill="#0a1a1a" rx="6" stroke="#4ecca3" stroke-width="2"/>
+    <rect x="515" y="50" width="235" height="30" fill="url(#rfGrad)" rx="6 6 0 0"/>
+    <text x="632" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🎯 RECEPTIVE FIELD</text>
+    <text x="530" y="100" fill="#aaa" font-size="11">Formulas:</text>
+    <text x="530" y="118" fill="#4ecca3" font-size="11" font-weight="bold">j = j_prev × s</text>
+    <text x="530" y="136" fill="#4ecca3" font-size="11" font-weight="bold">RF = RF_prev + (k-1)×j_prev</text>
+    <text x="530" y="158" fill="#fff" font-size="11">j = 2 × 2 = 4</text>
+    <text x="530" y="176" fill="#fff" font-size="11">RF = 8 + (2-1)×2</text>
+    <text x="530" y="198" fill="#fff" font-size="11">RF = 8 + 2 = </text>
+    <text x="625" y="198" fill="#4ecca3" font-size="14" font-weight="bold">10×10</text>
+    <text x="530" y="220" fill="#aaa" font-size="10">jump=4, effective stride grows</text>
+    
+    <!-- MAX POOL VISUALIZATION -->
+    <rect x="765" y="50" width="220" height="180" fill="#1a0a2a" rx="6" stroke="#9b59b6" stroke-width="2"/>
+    <rect x="765" y="50" width="220" height="30" fill="url(#poolGrad)" rx="6 6 0 0"/>
+    <text x="875" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">🟣 POOL OPERATION</text>
+    
+    <g transform="translate(780, 88)">
+      <rect x="0" y="0" width="35" height="35" fill="#e94560" opacity="0.6" rx="2"/>
+      <text x="17" y="22" text-anchor="middle" fill="#fff" font-size="9">2</text>
+      <rect x="37" y="0" width="35" height="35" fill="#e94560" opacity="0.9" rx="2"/>
+      <text x="54" y="22" text-anchor="middle" fill="#fff" font-size="9">9</text>
+      <rect x="0" y="37" width="35" height="35" fill="#e94560" opacity="0.8" rx="2"/>
+      <text x="17" y="59" text-anchor="middle" fill="#fff" font-size="9">6</text>
+      <rect x="37" y="37" width="35" height="35" fill="#e94560" opacity="0.7" rx="2"/>
+      <text x="54" y="59" text-anchor="middle" fill="#fff" font-size="9">4</text>
+    </g>
+    
+    <text x="870" y="125" text-anchor="middle" fill="#9b59b6" font-size="16">→</text>
+    
+    <g transform="translate(900, 88)">
+      <rect x="0" y="0" width="35" height="35" fill="#9b59b6" rx="2"/>
+      <text x="17" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">9</text>
+      <rect x="0" y="37" width="35" height="35" fill="#9b59b6" opacity="0.8" rx="2"/>
+      <text x="17" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">6</text>
+    </g>
+    
+    <text x="875" y="175" text-anchor="middle" fill="#fff" font-size="10">max(2,9,6,4) = 9</text>
+    <text x="875" y="195" text-anchor="middle" fill="#aaa" font-size="10">Applied to 64 channels</text>
+    <text x="875" y="220" text-anchor="middle" fill="#9b59b6" font-size="10">64 independent pools</text>
+  </g>
+
+  <line x1="550" y1="1225" x2="550" y2="1250" stroke="#fff" stroke-width="2" marker-end="url(#arrowWhite)"/>
+  <text x="580" y="1242" fill="#aaa" font-size="11">8×8×64</text>
+
+  <!-- ==================== LAYER 5: CONV (Final) ==================== -->
+  <g transform="translate(50, 1255)">
+    <rect width="1000" height="40" fill="url(#convGrad)" rx="8 8 0 0"/>
+    <text x="20" y="27" fill="#fff" font-size="16" font-weight="bold">LAYER 5: Conv2D (Final)</text>
+    <text x="240" y="27" fill="#fff" font-size="13">kernel=3×3, stride=1, padding=1, filters=128</text>
+    <text x="700" y="27" fill="#ffe0e0" font-size="13">Input: 8×8×64</text>
+    
+    <rect y="40" width="1000" height="95" fill="#12122a" rx="0 0 8 8" stroke="#333" stroke-width="1"/>
+    
+    <text x="100" y="70" fill="#e94560" font-size="13" font-weight="bold">Output: 8×8×128</text>
+    <text x="280" y="70" fill="#ffd700" font-size="13" font-weight="bold">Params: 73,856</text>
+    <text x="470" y="70" fill="#4ecca3" font-size="13" font-weight="bold">RF: 18×18</text>
+    <text x="620" y="70" fill="#9b59b6" font-size="13" font-weight="bold">Pool: N/A</text>
+    
+    <text x="100" y="95" fill="#aaa" font-size="11">8-3+2=7, 7/1+1=8 ✓</text>
+    <text x="280" y="95" fill="#aaa" font-size="11">(3×3×64+1)×128</text>
+    <text x="470" y="95" fill="#aaa" font-size="11">10 + (3-1)×4 = 18 ✓</text>
+    <text x="620" y="95" fill="#666" font-size="11">—</text>
+    
+    <text x="850" y="82" text-anchor="middle" fill="#ffd700" font-size="11">j = 4 × 1 = 4</text>
+    <text x="850" y="100" text-anchor="middle" fill="#aaa" font-size="10">Cumulative Params: 93,248</text>
+  </g>
+</svg>
