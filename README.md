@@ -7,3 +7,9 @@
 1. ***`UCL:`*** [slide](https://www.davidsilver.uk/teaching/)
 2. ***`UC Berkeley:`*** [slide](http://rail.eecs.berkeley.edu/deeprlcourse/)
 3. ***`Deep RL Bootcamp:`*** [Link](https://sites.google.com/view/deep-rl-bootcamp/lectures)
+
+
+```bash
+python -m nbconvert --to html "06-CNN\segmenation.ipynb" --output-dir "06-CNN"
+python "scripts\html_to_pdf.py" "06-CNN\segmenation.html" "06-CNN\segmenation.pdf"
+```
